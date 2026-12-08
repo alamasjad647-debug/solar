@@ -1,0 +1,39 @@
+.calc { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start; }
+.calc .panel { margin-bottom: 20px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+.seg button { padding: 9px 16px; border: 0; background: var(--card); font: inherit; font-weight: 600; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--night); color: #fff; }
+
+.app-head, .app-row { display: grid; grid-template-columns: 1.6fr .8fr .6fr .7fr auto; gap: 8px; align-items: center; }
+.app-head { font-size: .8rem; font-weight: 700; color: var(--muted); padding: 0 2px 6px; }
+.app-row { margin-bottom: 8px; }
+.app-row input { width: 100%; min-width: 0; padding: 8px 10px; }
+.app-tools { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.app-tools select { min-width: 180px; }
+.x { border: 0; background: transparent; color: var(--danger); font-size: 1.2rem; cursor: pointer; padding: 4px 8px; }
+
+.result { position: sticky; top: 16px; }
+.result .stats { grid-template-columns: repeat(2, 1fr); margin-bottom: 20px; }
+.result .stat.main { grid-column: 1 / -1; background: var(--night); color: #fff; border-color: var(--night); }
+.result .stat.main span { color: #cfdbe6; }
+.result .stat.main b { font-size: 2.2rem; }
+.stat small { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.stat.main small { color: #cfdbe6; }
+
+.match h3 { margin: 0 0 4px; }
+.match p { margin: 4px 0; font-size: .92rem; }
+.warn { color: var(--danger); font-weight: 600; }
+.how { font-size: .9rem; line-height: 1.7; }
+.how summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
+.how code { background: var(--field); padding: 1px 6px; border-radius: 4px; font-size: .85rem; }
+.note { color: var(--muted); font-size: .85rem; margin: 0; }
+
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  .result { position: static; }
+}
+@media (max-width: 520px) {
+  .app-head { display: none; }
+  .app-row { grid-template-columns: 1fr 1fr 1fr; }
+  .app-row > :first-child { grid-column: 1 / -1; }
+}
